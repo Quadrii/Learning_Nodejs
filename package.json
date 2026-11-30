@@ -1,0 +1,17 @@
+{
+  "name": "natours",
+  "version": "1.0.0",
+  "description": "Learning Nodejs Express MongoDB",
+  "license": "ISC",
+  "author": "Q",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "start": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "morgan": "^1.12.1",
+    "nodemon": "^3.1.14"
+  }
+}

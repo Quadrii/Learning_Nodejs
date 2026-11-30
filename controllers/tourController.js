@@ -5,7 +5,7 @@ const tours = JSON.parse(fs.readFileSync(`${__dirname}/../dev_data/data/tours.js
 
 exports.checkId = (req, res, next, val) => {
     if (req.params.id * 1 > tours.length) {
-        return res.status(404).json({
+        return res.status(400).json({
             status: 'error',
             error: 'Invalid ID.',
         })
@@ -13,6 +13,17 @@ exports.checkId = (req, res, next, val) => {
     }
     next()
 }
+
+exports.checkBody = (req, res, next) => {
+    if(!req.body.name || !req.body.price){
+        return res.status(500).json({
+            status: 'error',
+            message: 'Tour must contain name and price',
+        })
+    }
+    next()
+}
+
 exports.getTours = (req, res) => {
     res.status(200).json({
         status: "success",
@@ -45,6 +56,7 @@ exports.createTour = (req, res) => {
         })
     })
 }
+
 exports.updateTour = (req, res) => {
     res.status(200).json({
         status: "success",

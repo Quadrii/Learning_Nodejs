@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const envVar = dotenv.config({path: './config.env'});
 console.log( envVar);

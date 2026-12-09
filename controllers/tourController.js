@@ -2,7 +2,6 @@ const TourModel = require("./../models/tourModel");
 
 // const tours = JSON.parse(fs.readFileSync(`${__dirname}/../dev_data/data/tours.json`, 'utf-8'));
 
-
 exports.createTour = async (req, res) => {
     // const newTour = new TourModel(req.body);
     // newTour.save();
@@ -28,13 +27,24 @@ exports.createTour = async (req, res) => {
 
 exports.getTours = async (req, res) => {
     try{
-        const tours = await TourModel.find()
+        console.log(req.query);
+        const queryObj = {...req.query};
+        const excludedFields = ['page', 'limit', 'sort', 'fields'];
+        excludedFields.forEach(el => delete queryObj[el]);
+
+        // const tours = await TourModel.find().where('duration').equals(5).where('difficulty').equals('easy')
+        let queryStr = JSON.stringify(queryObj)
+            queryStr = queryStr.replace(/\b(gte|gt|lte|lt)\b/g, match => `$${match}`);
+        console.log(queryStr);
+
+        const query =  TourModel.find(JSON.parse(queryStr))
+        const tours = await query
         res.status(200).json({
             status: 'success',
             results: tours.length,
             data: {tours}
         })
-    }catch (err){
+            }catch (err){
         return res.status(404).json({
             status: 'fail',
             message: err

@@ -2,6 +2,7 @@ const express = require('express');
 const morgan = require("morgan");
 
 const app = express();
+app.set('query parser', 'extended');
 app.use(express.json());
 
 if(process.env.NODE_ENV === 'development') {

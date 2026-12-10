@@ -25,6 +25,20 @@ exports.createTour = async (req, res) => {
 
 }
 
+exports.aliasTopTours = async (req, res, next) => {
+    const query = new URLSearchParams();
+
+    // Set your alias parameters
+    query.set('limit', '5');
+    query.set('sort', '-ratingsAverage,price');
+    query.set('fields', 'name,price,ratingsAverage,summary,difficulty');
+
+    // Overwrite req.url to force Express to re-parse req.query
+    req.url = `${req.path}?${query.toString()}`;
+
+    next();
+}
+
 exports.getTours = async (req, res) => {
     try{
         console.log(req.query);
@@ -48,7 +62,7 @@ exports.getTours = async (req, res) => {
             const fields = req.query.fields.split(',').join(' ')
             query = query.select(fields);
         }else{
-            query = query.select('-__V');
+            query = query.select('-__v');
         }
         const page = req.query.page * 1 || 1
         const limit = req.query.limit * 1 || 100

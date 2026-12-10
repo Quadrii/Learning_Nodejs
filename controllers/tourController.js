@@ -50,6 +50,16 @@ exports.getTours = async (req, res) => {
         }else{
             query = query.select('-__V');
         }
+        const page = req.query.page * 1 || 1
+        const limit = req.query.limit * 1 || 100
+        const skip = (page - 1) * limit
+        query = query.skip(skip).limit(limit)
+        if(req.query.page){
+            let numOfTours = await TourModel.countDocuments()
+            if(skip >= numOfTours){
+                throw new Error(`Tour ${numOfTours} not found.`)
+            }
+        }
         const tours = await query
         res.status(200).json({
             status: 'success',

@@ -119,3 +119,39 @@
 // app.listen(port, () => {
 //     console.log('app listening on port: ' + port);
 // })
+
+
+
+// console.log(req.query);
+// const queryObj = {...req.query};
+// const excludedFields = ['page', 'limit', 'sort', 'fields'];
+// excludedFields.forEach(el => delete queryObj[el]);
+//
+// // const tours = await TourModel.find().where('duration').equals(5).where('difficulty').equals('easy')
+// let queryStr = JSON.stringify(queryObj)
+//     queryStr = queryStr.replace(/\b(gte|gt|lte|lt)\b/g, match => `$${match}`);
+// console.log(queryStr);
+//
+// let  query =  TourModel.find(JSON.parse(queryStr))
+// if(req.query.sort){
+//     const sortBy = req.query.sort.split(',').join(' ')
+//     query = query.sort(sortBy);
+// }else{
+//     query = query.sort('-createdAt')
+// }
+// if(req.query.fields){
+//     const fields = req.query.fields.split(',').join(' ')
+//     query = query.select(fields);
+// }else{
+//     query = query.select('-__v');
+// }
+// const page = req.query.page * 1 || 1
+// const limit = req.query.limit * 1 || 100
+// const skip = (page - 1) * limit
+// query = query.skip(skip).limit(limit)
+// if(req.query.page){
+//     let numOfTours = await TourModel.countDocuments()
+//     if(skip >= numOfTours){
+//         throw new Error(`Tour ${numOfTours} not found.`)
+//     }
+// }

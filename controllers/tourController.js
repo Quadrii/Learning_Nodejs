@@ -68,6 +68,42 @@ exports.getTours = async (req, res) => {
     }
 };
 
+exports.getTourStats = async (req, res) => {
+    try {
+        const stats = await TourModel.aggregate([{
+            $match: {ratingsAverage: {$gte: 4.5}}
+        },
+            {
+                $group: {
+                    _id: '$difficulty',
+                    numOfRatings: {$sum: '$ratingsQuantity'},
+                    numOfTours: {$sum: 1},
+                    avgRating: {$avg: '$ratingsAverage'},
+                    avgPrice: {$avg: '$price'},
+                    minPrice: {$min: '$price'},
+                    maxPrice: {$max: '$price'},
+                }
+            },
+            {
+                $sort: {avgPrice: 1}
+            },
+            // {
+            //     $match: {_id: {$ne: 'easy'}}
+            // }
+        ])
+        res.status(200).json({
+            status: 'success',
+            data: {
+                stats
+            }
+        });
+    }catch (err) {
+        res.status(404).json({
+            status: 'fail',
+            message: err.message
+        });
+    }
+}
 exports.getTour = async (req, res) => {
     try{
         const tour = await TourModel.findById(req.params.id)

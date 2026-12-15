@@ -104,6 +104,55 @@ exports.getTourStats = async (req, res) => {
         });
     }
 }
+
+exports.getMonthlyPlan = async (req, res) => {
+    try{
+        const year = req.params.year * 1
+
+        const plan = await TourModel.aggregate([
+            {
+                $unwind: '$startDates'
+            },
+
+            {
+                $match: {
+                    startDates: {
+                        $gte: new Date(`${year}-01-01`),
+                        $lt: new Date(`${year}-12-31`),
+                    },
+                }
+            },
+            {
+                $group: {
+                    _id: {$month: '$startDates'},
+                    numOfTours: {$sum: 1},
+                    tours:{$push: '$name'},
+                }
+            },
+            {
+                $addFields: {month: '$_id'}
+            },
+            {
+                $project: {_id: 0}
+            },
+            {
+                $sort: {$numOfTourStart: -1}
+            }
+        ])
+        res.status(200).json({
+            status: 'success',
+            data: {
+                plan
+            }
+        });
+    }catch(err){
+        res.status(404).json({
+            status: 'fail',
+            message: err.message
+        });
+    }
+}
+
 exports.getTour = async (req, res) => {
     try{
         const tour = await TourModel.findById(req.params.id)

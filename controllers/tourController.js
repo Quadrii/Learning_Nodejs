@@ -20,7 +20,7 @@ exports.createTour = async (req, res) => {
     } catch (err) {
         res.status(400).json({
             status: 'fail',
-            message: err
+            message: err.message
         });
     }
 
@@ -136,7 +136,7 @@ exports.getMonthlyPlan = async (req, res) => {
                 $project: {_id: 0}
             },
             {
-                $sort: {$numOfTourStart: -1}
+                $sort: {numOfTourStart: -1}
             }
         ])
         res.status(200).json({
@@ -146,7 +146,7 @@ exports.getMonthlyPlan = async (req, res) => {
             }
         });
     }catch(err){
-        res.status(404).json({
+        res.status(500).json({
             status: 'fail',
             message: err.message
         });

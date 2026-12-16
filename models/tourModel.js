@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const slugify = require('slugify');
 
 const DB = process.env.MONGODB_URI
 mongoose.connect(DB).then( connection => {
@@ -46,6 +47,7 @@ const tourSchema = new mongoose.Schema({
         trim: true,
         required: [true, 'A tour must have a description'],
     },
+    slug: String,
     rating: {
         type: Number,
         default: 4.5,
@@ -69,7 +71,15 @@ const tourSchema = new mongoose.Schema({
 tourSchema.virtual('durationWeeks').get(function(){
     return this.duration / 7;
 })
+tourSchema.pre('save', function (next) {
+    this.slug = slugify(this.name, {lower: true})
+    next
+})
 
+// tourSchema.post('save', function (doc, next) {
+//     doc.slug = slugify(doc.slug);
+//     console.log(doc);
+// })
 const Tour = mongoose.model('Tour', tourSchema);
 
 

@@ -11,7 +11,9 @@ const tourSchema = new mongoose.Schema({
         type: String,
         required: [true, 'A tour must have a name'],
         unique: true,
-        trim: true
+        trim: true,
+        maxLength: [40, 'Tour name cannot be more than 40 characters'],
+        minLength: [10, 'Tour name cannot be less than 9 characters'],
     },
     duration: {
         type: Number,
@@ -28,10 +30,16 @@ const tourSchema = new mongoose.Schema({
     difficulty: {
         type: String,
         required: [true, 'A tour must have a difficulty'],
+        enum: {
+            values:['easy', 'medium', 'difficulty'],
+            message: 'difficulty is eather easy, medium or difficult'
+        }
     },
     ratingsAverage:{
         type: Number,
         default: 4.5,
+        min:[1, 'Rating must be above 1.0'],
+        max: [5, 'Rating must be below 5.0']
     },
     ratingsQuantity:{
         type: Number,
@@ -87,6 +95,7 @@ tourSchema.pre(/^find/, function (next){
 
 tourSchema.pre('aggregate', function (next) {
     this.pipeline().unshift({$match: {secretTour: {$ne: true}}})
+    next
 })
 
 // tourSchema.post('save', function (doc, next) {

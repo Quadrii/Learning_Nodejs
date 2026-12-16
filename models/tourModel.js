@@ -85,6 +85,10 @@ tourSchema.pre(/^find/, function (next){
     next
 })
 
+tourSchema.pre('aggregate', function (next) {
+    this.pipeline().unshift({$match: {secretTour: {$ne: true}}})
+})
+
 // tourSchema.post('save', function (doc, next) {
 //     doc.slug = slugify(doc.slug);
 //     console.log(doc);
